@@ -125,10 +125,28 @@
   .numbered { list-style: none; margin: 18px 0 0; padding: 0; display: grid; }
   .numbered li {
     display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline;
-    padding-block: 11px; border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     font-size: 16px; color: var(--blue);
   }
-  .numbered li span { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue-soft); font-variant-numeric: tabular-nums; }
+  .numbered li span { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue-soft); font-variant-numeric: tabular-nums; padding-block: 11px; }
+  .numbered a {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 11px 10px 11px 0; margin-left: -4px; padding-left: 4px;
+    text-decoration: none; transition: background .2s ease, padding-left .2s ease;
+  }
+  /* the arrow marks these rows as going somewhere */
+  .numbered a::after {
+    content: "→"; font-size: 14px; color: var(--blue-soft);
+    opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease;
+  }
+  .numbered a:hover { background: #F1F3F6; padding-left: 10px; }
+  .numbered a:hover::after { opacity: 1; transform: none; }
+  .numbered a:focus-visible::after { opacity: 1; transform: none; }
+
+  /* room under the fixed bar when you land on a card, and a brief flash */
+  .product, .brand { scroll-margin-top: 92px; }
+  @keyframes land { 0%, 70% { box-shadow: 0 0 0 2px var(--blue); } 100% { box-shadow: 0 0 0 2px rgba(31, 68, 124, 0); } }
+  .product:target, .brand:target { animation: land 1.8s ease both; }
 
   /* product cards */
   .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); margin-top: clamp(30px, 4vw, 46px); }
@@ -328,21 +346,21 @@
         <div>
           <span class="chip">Our Brands</span>
           <ol class="numbered">
-            <li><span>01</span>Noyan MCB (1P, 2P, 3P, 4P)</li>
-            <li><span>02</span>Noyan Switches &amp; Sockets</li>
-            <li><span>03</span>Noyan Electrical Tape</li>
-            <li><span>04</span>Noyan Metal Junction Box</li>
-            <li><span>05</span>Noyan Kablo</li>
-            <li><span>06</span>Noyan Linear Profile Lighting</li>
+            <li><span>01</span><a href="#p-mcb">Noyan MCB (1P, 2P, 3P, 4P)</a></li>
+            <li><span>02</span><a href="#p-switches">Noyan Switches &amp; Sockets</a></li>
+            <li><span>03</span><a href="#p-tape">Noyan Electrical Tape</a></li>
+            <li><span>04</span><a href="#p-junction-box">Noyan Metal Junction Box</a></li>
+            <li><span>05</span><a href="#p-kablo">Noyan Kablo</a></li>
+            <li><span>06</span><a href="#p-lighting">Noyan Linear Profile Lighting</a></li>
           </ol>
         </div>
         <div>
           <span class="chip">International Brands</span>
           <ol class="numbered">
-            <li><span>01</span>Besav Kablo</li>
-            <li><span>02</span>Delixi</li>
-            <li><span>03</span>Erka Cable</li>
-            <li><span>04</span>SWE</li>
+            <li><span>01</span><a href="#b-besav">Besav Kablo</a></li>
+            <li><span>02</span><a href="#b-delixi">Delixi</a></li>
+            <li><span>03</span><a href="#b-erka">Erka Cable</a></li>
+            <li><span>04</span><a href="#b-swe">SWE</a></li>
           </ol>
         </div>
       </div>
@@ -356,27 +374,27 @@
       <h2 class="h-section">Noyan products</h2>
       <hr class="h-rule">
       <div class="products">
-        <article class="product">
+        <article class="product" id="p-mcb">
           <div class="product-shot"><img src="assets/products/mcb.jpg" alt="Noyan miniature circuit breakers" loading="lazy"></div>
           <div class="product-body"><h3>Noyan MCB</h3><p>Miniature circuit breakers, 1P / 2P / 3P / 4P.</p></div>
         </article>
-        <article class="product">
+        <article class="product" id="p-switches">
           <div class="product-shot"><img src="assets/products/switches.jpg" alt="Noyan switches and sockets" loading="lazy"></div>
           <div class="product-body"><h3>Switches &amp; Sockets</h3><p>1, 2 and 3 gang, 45A and multi-function plates.</p></div>
         </article>
-        <article class="product">
+        <article class="product" id="p-tape">
           <div class="product-shot"><img src="assets/products/tape.jpg" alt="Noyan PVC electrical tape in several colours" loading="lazy"></div>
           <div class="product-body"><h3>Electrical Tape</h3><p>PVC insulation tape in the full colour range.</p></div>
         </article>
-        <article class="product">
+        <article class="product" id="p-junction-box">
           <div class="product-shot"><img src="assets/products/junction-box.jpg" alt="Noyan iron junction box" loading="lazy"></div>
           <div class="product-body"><h3>Junction Boxes</h3><p>Iron and plastic boxes, single and multi-gang.</p></div>
         </article>
-        <article class="product">
+        <article class="product" id="p-kablo">
           <div class="product-shot"><img src="assets/products/kablo.jpg" alt="Noyan Kablo building wire" loading="lazy"></div>
           <div class="product-body"><h3>Noyan Kablo</h3><p>VDE 0250 NYIFY-U and H05VV-F, 300/500 V.</p></div>
         </article>
-        <article class="product">
+        <article class="product" id="p-lighting">
           <div class="product-shot"><img src="assets/products/lighting.jpg" alt="Noyan linear lighting profile" loading="lazy"></div>
           <div class="product-body"><h3>Linear Profile Lighting</h3><p>Aluminium profiles with diffusers for LED runs.</p></div>
         </article>
@@ -391,7 +409,7 @@
       <h2 class="h-section">Distributorships</h2>
       <hr class="h-rule">
       <div class="brands">
-        <article class="brand">
+        <article class="brand" id="b-besav">
           <div class="brand-text">
             <img class="brand-logo" src="assets/partners/besav.svg" alt="Besav Kablo" width="250" height="100">
             <p>Turkish manufacturer of copper and aluminium energy cable, building wire and conductors — low and medium voltage, to harmonised standards.</p>
@@ -399,7 +417,7 @@
           </div>
           <div class="brand-shot"><img src="assets/products/besav-cable.jpg" alt="Besav Kablo energy cable" loading="lazy"></div>
         </article>
-        <article class="brand">
+        <article class="brand" id="b-delixi">
           <div class="brand-text">
             <img class="brand-logo" src="assets/partners/delixi.png" alt="Delixi" width="413" height="74">
             <p>Low-voltage switchgear and power distribution: breakers, contactors, RCBOs and panel equipment for projects and contractors.</p>
@@ -407,7 +425,7 @@
           </div>
           <div class="brand-shot"><img src="assets/products/delixi-panel.jpg" alt="Delixi breakers in a distribution panel" loading="lazy"></div>
         </article>
-        <article class="brand">
+        <article class="brand" id="b-erka">
           <div class="brand-text">
             <img class="brand-logo" src="assets/partners/erka.png" alt="Erka Kablo" width="498" height="150">
             <p>Data and signal cable — CAT6 U/UTP and SF/UTP, RG6 coaxial and CCTV 2+1 — for structured cabling and security installations.</p>
@@ -415,7 +433,7 @@
           </div>
           <div class="brand-shot"><img src="assets/products/erka-cable.jpg" alt="Erka CAT6 data cable" loading="lazy"></div>
         </article>
-        <article class="brand">
+        <article class="brand" id="b-swe">
           <div class="brand-text">
             <img class="brand-logo" src="assets/partners/swe.png" alt="SWE" width="514" height="137">
             <p>Wiring accessories: switches, sockets and IP55 waterproof series for residential, commercial and outdoor installations.</p>

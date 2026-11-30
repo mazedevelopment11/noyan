@@ -12,253 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap">
-<style>
-  :root {
-    --paper: #F8F8F7;
-    --white: #FFFFFF;
-    --navy: #232D3F;
-    --navy-deep: #1A2230;
-    --blue: #1F447C;
-    --blue-soft: #42649A;
-    --ink: #3C4758;
-    --line: #DEE1E6;
-    --line-soft: #ECEEF1;
-    --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --gutter: clamp(18px, 5vw, 56px);
-    --max: 1140px;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 16.5px/1.7 var(--sans);
-    -webkit-font-smoothing: antialiased;
-  }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-  .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
-
-  /* type roles, taken from the printed profile */
-  .kicker {
-    margin: 0 0 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .26em;
-    text-transform: uppercase; color: var(--blue-soft);
-  }
-  .h-section {
-    margin: 0; font-size: clamp(23px, 3.2vw, 34px); font-weight: 700; line-height: 1.18;
-    letter-spacing: .035em; text-transform: uppercase; color: var(--blue); text-wrap: balance;
-  }
-  .h-rule { border: 0; border-top: 1.5px solid var(--navy); margin: 18px 0 0; }
-  .lead { font-size: clamp(17px, 2vw, 19px); color: var(--blue); max-width: 62ch; }
-  p { margin: 0 0 14px; max-width: 68ch; }
-
-  /* navy label chip, as used over the brand lists */
-  .chip {
-    display: inline-block; padding: 11px 26px; background: var(--navy); color: var(--white);
-    font-size: 11.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
-  }
-
-  /* ---------- Header ---------- */
-  .top {
-    position: fixed; inset: 0 0 auto 0; z-index: 20; padding-block: 12px;
-    transition: background .3s ease, box-shadow .3s ease;
-  }
-  .top.is-stuck {
-    background: rgba(248, 248, 247, .94);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 var(--line);
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .top-mark { display: flex; text-decoration: none; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
-  .top.is-stuck .top-mark { opacity: 1; transform: none; pointer-events: auto; }
-  .top-mark img { height: 30px; width: auto; }
-  .top-nav { display: flex; gap: clamp(14px, 3vw, 30px); font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
-  .top-nav a { text-decoration: none; padding-block: 6px; border-bottom: 1px solid transparent; transition: border-color .2s ease; }
-  .top-nav a:hover { border-color: currentColor; }
-
-  /* ---------- Cover ---------- */
-  .cover {
-    position: relative; overflow: hidden; isolation: isolate;
-    min-height: min(92svh, 860px);
-    display: grid; align-content: center;
-    padding-block: clamp(110px, 18vh, 170px) clamp(60px, 10vh, 110px);
-  }
-  /* the outlined monogram that bleeds off every page of the profile */
-  .watermark {
-    position: absolute; z-index: -1; pointer-events: none; user-select: none;
-    width: clamp(380px, 52vw, 720px); height: auto; opacity: .85;
-  }
-  .cover .watermark { left: -8%; bottom: -34%; }
-  /* current running along cable lines, on the open side of the cover */
-  .current {
-    position: absolute; z-index: -1; pointer-events: none;
-    right: 0; top: 50%; translate: 0 -50%;
-    width: min(46%, 560px); aspect-ratio: 4 / 3;
-  }
-  .current canvas { width: 100%; height: 100%; display: block; }
-  .cover-inner { display: grid; justify-items: start; gap: clamp(18px, 3vw, 26px); }
-  .cover h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .cover-logo { width: clamp(220px, 30vw, 330px); height: auto; }
-  .cover-line { width: 86px; height: 1.5px; background: var(--navy); }
-  .cover-meta { display: grid; gap: 2px; }
-  .cover-meta a { font-size: 14px; color: var(--ink); text-decoration: none; }
-  .cover-meta a:hover { text-decoration: underline; }
-  .cover-meta strong { font-size: clamp(13px, 1.8vw, 15px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
-
-  /* ---------- Sections ---------- */
-  .section { padding-block: clamp(56px, 8vw, 104px); position: relative; overflow: hidden; }
-  .section + .section { border-top: 1px solid var(--line-soft); }
-  .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(26px, 5vw, 72px); align-items: start; }
-
-  /* values */
-  .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 34px); margin-top: clamp(28px, 4vw, 44px); }
-  .value h3 {
-    display: flex; align-items: center; gap: 10px;
-    margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy);
-  }
-  .value h3::before { content: ""; width: 9px; height: 9px; background: var(--navy); flex: none; }
-  .value p { margin: 0; font-size: 15.5px; }
-
-  /* vision / mission */
-  .vm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 28px); margin-top: clamp(26px, 4vw, 40px); }
-  .vm article { background: var(--white); border: 1px solid var(--line); padding: clamp(24px, 3vw, 34px); }
-  .vm h3 { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
-  .vm p { margin: 0; font-size: 16.5px; }
-
-  /* brand + portfolio lists */
-  .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); margin-top: clamp(30px, 4vw, 46px); }
-  .numbered { list-style: none; margin: 18px 0 0; padding: 0; display: grid; }
-  .numbered li {
-    display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline;
-    border-bottom: 1px solid var(--line);
-    font-size: 16px; color: var(--blue);
-  }
-  .numbered li span { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue-soft); font-variant-numeric: tabular-nums; padding-block: 11px; }
-  .numbered a {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-    padding: 11px 10px 11px 0; margin-left: -4px; padding-left: 4px;
-    text-decoration: none; transition: background .2s ease, padding-left .2s ease;
-  }
-  /* the arrow marks these rows as going somewhere */
-  .numbered a::after {
-    content: "→"; font-size: 14px; color: var(--blue-soft);
-    opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease;
-  }
-  .numbered a:hover { background: #F1F3F6; padding-left: 10px; }
-  .numbered a:hover::after { opacity: 1; transform: none; }
-  .numbered a:focus-visible::after { opacity: 1; transform: none; }
-
-  /* room under the fixed bar when you land on a card, and a brief flash */
-  .product, .brand { scroll-margin-top: 92px; }
-  @keyframes land { 0%, 70% { box-shadow: 0 0 0 2px var(--blue); } 100% { box-shadow: 0 0 0 2px rgba(31, 68, 124, 0); } }
-  .product:target, .brand:target { animation: land 1.8s ease both; }
-
-  /* product cards */
-  .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); margin-top: clamp(30px, 4vw, 46px); }
-  .product { background: var(--white); border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; }
-  .product-shot {
-    aspect-ratio: 4 / 3; min-height: 0; overflow: hidden;
-    display: grid; place-items: center; padding: 18px;
-    background: #FCFCFB; border-bottom: 1px solid var(--line-soft);
-  }
-  .product-shot img { max-height: 100%; max-width: 100%; width: auto; object-fit: contain; }
-  .product-body { padding: 16px 20px 20px; }
-  .product h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); }
-  .product p { margin: 0; font-size: 14.5px; color: var(--ink); }
-
-  /* distributorships */
-  .brands { display: grid; gap: clamp(16px, 2.4vw, 26px); margin-top: clamp(30px, 4vw, 46px); }
-  .brand {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch;
-    background: var(--white); border: 1px solid var(--line); overflow: hidden;
-  }
-  .brand:nth-child(even) .brand-text { order: 2; }
-  .brand-text { padding: clamp(22px, 3vw, 36px); display: grid; align-content: center; gap: 12px; }
-  .brand-logo { height: clamp(30px, 4vw, 40px); width: auto; max-width: 190px; object-fit: contain; object-position: left center; }
-  .brand-text p { margin: 0; font-size: 15.5px; }
-  .brand-text .site { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); text-decoration: none; }
-  .brand-text .site:hover { text-decoration: underline; }
-  .brand-shot { aspect-ratio: 16 / 10; min-height: 100%; background: var(--navy-deep); }
-  .brand-shot img { width: 100%; height: 100%; object-fit: cover; }
-
-  /* facilities album */
-  .album-section { background: var(--navy); color: var(--white); border-top: 0; }
-  .album-section .kicker { color: rgba(255,255,255,.6); }
-  .album-section .h-section { color: var(--white); }
-  .album-section p { color: rgba(255,255,255,.76); }
-  .album-section .h-rule { border-top-color: rgba(255,255,255,.3); }
-  .album {
-    position: relative; overflow: hidden; aspect-ratio: 21 / 9;
-    margin-top: clamp(26px, 4vw, 40px); background: var(--navy-deep);
-  }
-  .album img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    opacity: 0; transform: scale(1.07); transition: opacity 1.4s ease;
-  }
-  .album img.is-on { opacity: 1; transform: scale(1); transition: opacity 1.4s ease, transform 8s linear; }
-  .album-meta { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
-  .album-meta button {
-    width: 32px; height: 32px; padding: 0; cursor: pointer; color: var(--white);
-    border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: transparent;
-    display: grid; place-items: center; transition: background .2s ease, border-color .2s ease;
-  }
-  .album-meta button:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
-  .album-meta svg { width: 9px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
-  .track { flex: 1; height: 2px; background: rgba(255,255,255,.22); overflow: hidden; }
-  .track i { display: block; height: 100%; width: 100%; background: var(--white); transform-origin: left center; transform: scaleX(0); }
-  .track i.run { animation: slide-timer 5.5s linear both; }
-  @keyframes slide-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .counter { font-size: 12px; letter-spacing: .18em; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.72); }
-
-  /* contact */
-  .contact .watermark { right: -12%; bottom: -40%; }
-  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 40px); margin-top: clamp(28px, 4vw, 44px); }
-  .contact-grid h3 { margin: 0 0 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--blue-soft); }
-  .contact-grid a, .contact-grid p { display: block; margin: 0 0 4px; font-size: 17px; color: var(--blue); text-decoration: none; font-variant-numeric: tabular-nums; }
-  .contact-grid a:hover { text-decoration: underline; }
-
-  footer { background: var(--navy); color: rgba(255,255,255,.72); font-size: 13.5px; padding-block: 22px; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-
-  /* ---------- Entrance ---------- */
-  @keyframes mark-in { from { opacity: 0; transform: scale(.92); filter: blur(6px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
-  @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes line-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .cover-logo { animation: mark-in 1.1s cubic-bezier(.2,.7,.3,1) both; }
-  .cover-line { transform-origin: left center; animation: line-draw .8s cubic-bezier(.2,.7,.3,1) both .75s; }
-  .anim { animation: rise-in .8s cubic-bezier(.2,.7,.3,1) both; animation-delay: var(--d, 0s); }
-
-  /* sections settle in as you reach them — only when the script is running */
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .js .reveal.seen { opacity: 1; transform: none; }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {
-    .split, .lists, .vm { grid-template-columns: minmax(0, 1fr); }
-    .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .brand { grid-template-columns: minmax(0, 1fr); }
-    .brand:nth-child(even) .brand-text { order: 0; }
-    .brand-shot { aspect-ratio: 16 / 9; min-height: 0; }
-    .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 620px) {
-    .top-nav { gap: 14px; font-size: 10.5px; }
-    .cover { min-height: auto; padding-block: 120px 60px; }
-    .current { width: 72%; opacity: .55; top: 28%; }
-    .values-grid, .products, .contact-grid { grid-template-columns: minmax(0, 1fr); }
-    .album { aspect-ratio: 4 / 3; }
-    .watermark { width: 300px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .album img { transition: opacity .01s; transform: none !important; }
-    .cover-logo, .cover-line, .anim { animation: none; opacity: 1; transform: none; filter: none; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -355,12 +109,12 @@
         <div>
           <span class="chip">Our Brands</span>
           <ol class="numbered">
-            <li><span>01</span><a href="#p-mcb">Noyan MCB (1P, 2P, 3P, 4P)</a></li>
-            <li><span>02</span><a href="#p-switches">Noyan Switches &amp; Sockets</a></li>
-            <li><span>03</span><a href="#p-tape">Noyan Electrical Tape</a></li>
-            <li><span>04</span><a href="#p-junction-box">Noyan Metal Junction Box</a></li>
-            <li><span>05</span><a href="#p-kablo">Noyan Kablo</a></li>
-            <li><span>06</span><a href="#p-lighting">Noyan Linear Profile Lighting</a></li>
+            <li><span>01</span><a href="products/noyan-mcb.html">Noyan MCB (1P, 2P, 3P, 4P)</a></li>
+            <li><span>02</span><a href="products/noyan-switches-sockets.html">Noyan Switches &amp; Sockets</a></li>
+            <li><span>03</span><a href="products/noyan-electrical-tape.html">Noyan Electrical Tape</a></li>
+            <li><span>04</span><a href="products/noyan-junction-boxes.html">Noyan Metal Junction Box</a></li>
+            <li><span>05</span><a href="products/noyan-kablo.html">Noyan Kablo</a></li>
+            <li><span>06</span><a href="products/noyan-linear-profile-lighting.html">Noyan Linear Profile Lighting</a></li>
           </ol>
         </div>
         <div>
@@ -383,30 +137,30 @@
       <h2 class="h-section">Noyan products</h2>
       <hr class="h-rule">
       <div class="products">
-        <article class="product" id="p-mcb">
+        <a class="product" id="p-mcb" href="products/noyan-mcb.html">
           <div class="product-shot"><img src="assets/products/mcb.jpg" alt="Noyan miniature circuit breakers" loading="lazy"></div>
           <div class="product-body"><h3>Noyan MCB</h3><p>Miniature circuit breakers, 1P / 2P / 3P / 4P.</p></div>
-        </article>
-        <article class="product" id="p-switches">
+        </a>
+        <a class="product" id="p-switches" href="products/noyan-switches-sockets.html">
           <div class="product-shot"><img src="assets/products/switches.jpg" alt="Noyan switches and sockets" loading="lazy"></div>
           <div class="product-body"><h3>Switches &amp; Sockets</h3><p>1, 2 and 3 gang, 45A and multi-function plates.</p></div>
-        </article>
-        <article class="product" id="p-tape">
+        </a>
+        <a class="product" id="p-tape" href="products/noyan-electrical-tape.html">
           <div class="product-shot"><img src="assets/products/tape.jpg" alt="Noyan PVC electrical tape in several colours" loading="lazy"></div>
           <div class="product-body"><h3>Electrical Tape</h3><p>PVC insulation tape in the full colour range.</p></div>
-        </article>
-        <article class="product" id="p-junction-box">
+        </a>
+        <a class="product" id="p-junction-box" href="products/noyan-junction-boxes.html">
           <div class="product-shot"><img src="assets/products/junction-box.jpg" alt="Noyan iron junction box" loading="lazy"></div>
           <div class="product-body"><h3>Junction Boxes</h3><p>Iron and plastic boxes, single and multi-gang.</p></div>
-        </article>
-        <article class="product" id="p-kablo">
+        </a>
+        <a class="product" id="p-kablo" href="products/noyan-kablo.html">
           <div class="product-shot"><img src="assets/products/kablo.jpg" alt="Noyan Kablo building wire" loading="lazy"></div>
           <div class="product-body"><h3>Noyan Kablo</h3><p>VDE 0250 NYIFY-U and H05VV-F, 300/500 V.</p></div>
-        </article>
-        <article class="product" id="p-lighting">
+        </a>
+        <a class="product" id="p-lighting" href="products/noyan-linear-profile-lighting.html">
           <div class="product-shot"><img src="assets/products/lighting.jpg" alt="Noyan linear lighting profile" loading="lazy"></div>
           <div class="product-body"><h3>Linear Profile Lighting</h3><p>Aluminium profiles with diffusers for LED runs.</p></div>
-        </article>
+        </a>
       </div>
     </div>
   </section>
@@ -425,7 +179,7 @@
             <a class="site" href="https://besav.com.tr" target="_blank" rel="noopener">besav.com.tr →</a>
           </div>
           <div class="brand-shot"><img src="assets/products/besav-cable.jpg" alt="Besav Kablo energy cable" loading="lazy"></div>
-        </article>
+        </a>
         <article class="brand" id="b-delixi">
           <div class="brand-text">
             <img class="brand-logo" src="assets/partners/delixi.png" alt="Delixi" width="413" height="74">
@@ -433,7 +187,7 @@
             <a class="site" href="https://www.delixi-electric.com" target="_blank" rel="noopener">delixi-electric.com →</a>
           </div>
           <div class="brand-shot"><img src="assets/products/delixi-panel.jpg" alt="Delixi breakers in a distribution panel" loading="lazy"></div>
-        </article>
+        </a>
         <article class="brand" id="b-erka">
           <div class="brand-text">
             <img class="brand-logo" src="assets/partners/erka.png" alt="Erka Kablo" width="498" height="150">
@@ -441,14 +195,14 @@
             <a class="site" href="https://erkakablo.com" target="_blank" rel="noopener">erkakablo.com →</a>
           </div>
           <div class="brand-shot"><img src="assets/products/erka-cable.jpg" alt="Erka CAT6 data cable" loading="lazy"></div>
-        </article>
+        </a>
         <article class="brand" id="b-swe">
           <div class="brand-text">
             <img class="brand-logo" src="assets/partners/swe.png" alt="SWE" width="514" height="137">
             <p>Wiring accessories: switches, sockets and IP55 waterproof series for residential, commercial and outdoor installations.</p>
           </div>
           <div class="brand-shot"><img src="assets/products/swe-waterproof.jpg" alt="SWE IP55 waterproof socket" loading="lazy"></div>
-        </article>
+        </a>
       </div>
     </div>
   </section>

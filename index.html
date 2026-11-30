@@ -22,11 +22,33 @@
       <img src="assets/noyan-icon-navy.svg" alt="Noyan" width="182" height="158">
     </a>
     <nav class="top-nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#products">Products</a>
-      <a href="#brands">Brands</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html#about">About</a>
+      <div class="menu">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Products</button>
+        <div class="menu-panel" id="menu-panel">
+          <div class="menu-group">
+            <p class="menu-title">Our Brands</p>
+            <ul class="menu-sub">
+            <li><a href="products/noyan-mcb.html">Noyan MCB</a></li>
+            <li><a href="products/noyan-switches-sockets.html">Switches &amp; Sockets</a></li>
+            <li><a href="products/noyan-electrical-tape.html">Electrical Tape</a></li>
+            <li><a href="products/noyan-junction-boxes.html">Junction Boxes</a></li>
+            <li><a href="products/noyan-kablo.html">Noyan Kablo</a></li>
+            <li><a href="products/noyan-linear-profile-lighting.html">Linear Profile Lighting</a></li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <p class="menu-title">International Brands</p>
+            <ul class="menu-sub">
+            <li><a href="brands/besav-kablo.html">Besav Kablo</a></li>
+            <li><a href="brands/delixi.html">Delixi</a></li>
+            <li><a href="brands/erka-cable.html">Erka Cable</a></li>
+            <li><a href="brands/swe.html">SWE</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a href="index.html#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -99,145 +121,10 @@
     </div>
   </section>
 
-  <!-- Portfolio lists -->
-  <section class="section" id="portfolio">
-    <div class="wrap reveal">
-      <p class="kicker">Brands &amp; product portfolio</p>
-      <h2 class="h-section">An extensive range, from our own brand to trusted international makers</h2>
-      <hr class="h-rule">
-      <div class="lists">
-        <div>
-          <span class="chip">Our Brands</span>
-          <ol class="numbered">
-            <li><span>01</span><a href="products/noyan-mcb.html">Noyan MCB (1P, 2P, 3P, 4P)</a></li>
-            <li><span>02</span><a href="products/noyan-switches-sockets.html">Noyan Switches &amp; Sockets</a></li>
-            <li><span>03</span><a href="products/noyan-electrical-tape.html">Noyan Electrical Tape</a></li>
-            <li><span>04</span><a href="products/noyan-junction-boxes.html">Noyan Metal Junction Box</a></li>
-            <li><span>05</span><a href="products/noyan-kablo.html">Noyan Kablo</a></li>
-            <li><span>06</span><a href="products/noyan-linear-profile-lighting.html">Noyan Linear Profile Lighting</a></li>
-          </ol>
-        </div>
-        <div>
-          <span class="chip">International Brands</span>
-          <ol class="numbered">
-            <li><span>01</span><a href="#b-besav">Besav Kablo</a></li>
-            <li><span>02</span><a href="#b-delixi">Delixi</a></li>
-            <li><span>03</span><a href="#b-erka">Erka Cable</a></li>
-            <li><span>04</span><a href="#b-swe">SWE</a></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Own products -->
-  <section class="section" id="products">
-    <div class="wrap reveal">
-      <p class="kicker">Our brand</p>
-      <h2 class="h-section">Noyan products</h2>
-      <hr class="h-rule">
-      <div class="products">
-        <a class="product" id="p-mcb" href="products/noyan-mcb.html">
-          <div class="product-shot"><img src="assets/products/mcb.jpg" alt="Noyan miniature circuit breakers" loading="lazy"></div>
-          <div class="product-body"><h3>Noyan MCB</h3><p>Miniature circuit breakers, 1P / 2P / 3P / 4P.</p></div>
-        </a>
-        <a class="product" id="p-switches" href="products/noyan-switches-sockets.html">
-          <div class="product-shot"><img src="assets/products/switches.jpg" alt="Noyan switches and sockets" loading="lazy"></div>
-          <div class="product-body"><h3>Switches &amp; Sockets</h3><p>1, 2 and 3 gang, 45A and multi-function plates.</p></div>
-        </a>
-        <a class="product" id="p-tape" href="products/noyan-electrical-tape.html">
-          <div class="product-shot"><img src="assets/products/tape.jpg" alt="Noyan PVC electrical tape in several colours" loading="lazy"></div>
-          <div class="product-body"><h3>Electrical Tape</h3><p>PVC insulation tape in the full colour range.</p></div>
-        </a>
-        <a class="product" id="p-junction-box" href="products/noyan-junction-boxes.html">
-          <div class="product-shot"><img src="assets/products/junction-box.jpg" alt="Noyan iron junction box" loading="lazy"></div>
-          <div class="product-body"><h3>Junction Boxes</h3><p>Iron and plastic boxes, single and multi-gang.</p></div>
-        </a>
-        <a class="product" id="p-kablo" href="products/noyan-kablo.html">
-          <div class="product-shot"><img src="assets/products/kablo.jpg" alt="Noyan Kablo building wire" loading="lazy"></div>
-          <div class="product-body"><h3>Noyan Kablo</h3><p>VDE 0250 NYIFY-U and H05VV-F, 300/500 V.</p></div>
-        </a>
-        <a class="product" id="p-lighting" href="products/noyan-linear-profile-lighting.html">
-          <div class="product-shot"><img src="assets/products/lighting.jpg" alt="Noyan linear lighting profile" loading="lazy"></div>
-          <div class="product-body"><h3>Linear Profile Lighting</h3><p>Aluminium profiles with diffusers for LED runs.</p></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Distributorships -->
-  <section class="section" id="brands">
-    <div class="wrap reveal">
-      <p class="kicker">Noyan authorized</p>
-      <h2 class="h-section">Distributorships</h2>
-      <hr class="h-rule">
-      <div class="brands">
-        <article class="brand" id="b-besav">
-          <div class="brand-text">
-            <img class="brand-logo" src="assets/partners/besav.svg" alt="Besav Kablo" width="250" height="100">
-            <p>Turkish manufacturer of copper and aluminium energy cable, building wire and conductors — low and medium voltage, to harmonised standards.</p>
-            <a class="site" href="https://besav.com.tr" target="_blank" rel="noopener">besav.com.tr →</a>
-          </div>
-          <div class="brand-shot"><img src="assets/products/besav-cable.jpg" alt="Besav Kablo energy cable" loading="lazy"></div>
-        </article>
-        <article class="brand" id="b-delixi">
-          <div class="brand-text">
-            <img class="brand-logo" src="assets/partners/delixi.png" alt="Delixi" width="413" height="74">
-            <p>Low-voltage switchgear and power distribution: breakers, contactors, RCBOs and panel equipment for projects and contractors.</p>
-            <a class="site" href="https://www.delixi-electric.com" target="_blank" rel="noopener">delixi-electric.com →</a>
-          </div>
-          <div class="brand-shot"><img src="assets/products/delixi-panel.jpg" alt="Delixi breakers in a distribution panel" loading="lazy"></div>
-        </article>
-        <article class="brand" id="b-erka">
-          <div class="brand-text">
-            <img class="brand-logo" src="assets/partners/erka.png" alt="Erka Kablo" width="498" height="150">
-            <p>Data and signal cable — CAT6 U/UTP and SF/UTP, RG6 coaxial and CCTV 2+1 — for structured cabling and security installations.</p>
-            <a class="site" href="https://erkakablo.com" target="_blank" rel="noopener">erkakablo.com →</a>
-          </div>
-          <div class="brand-shot"><img src="assets/products/erka-cable.jpg" alt="Erka CAT6 data cable" loading="lazy"></div>
-        </article>
-        <article class="brand" id="b-swe">
-          <div class="brand-text">
-            <img class="brand-logo" src="assets/partners/swe.png" alt="SWE" width="514" height="137">
-            <p>Wiring accessories: switches, sockets and IP55 waterproof series for residential, commercial and outdoor installations.</p>
-          </div>
-          <div class="brand-shot"><img src="assets/products/swe-waterproof.jpg" alt="SWE IP55 waterproof socket" loading="lazy"></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience + album -->
-  <section class="section album-section" aria-labelledby="exp-h">
-    <div class="wrap reveal">
-      <p class="kicker">Experience</p>
-      <h2 class="h-section" id="exp-h">Experience is one of the foundations of Noyan's success</h2>
-      <hr class="h-rule">
-      <p style="margin-top:18px">Our understanding of the Iraqi market, combined with years of business relationships and industry knowledge, enables us to respond to customer needs and build effective partnerships. We continuously work to strengthen our position in the distribution sector through practical experience, market knowledge and a commitment to customer satisfaction.</p>
-
-      <div class="album" id="album">
-        <img class="is-on" src="assets/photos/photo-1.jpg" alt="Besav Kablo cable drums in the yard">
-        <img src="assets/photos/photo-9.jpg" alt="Stranding machines and cable reels on the factory floor" loading="lazy">
-        <img src="assets/photos/photo-12.jpg" alt="Copper rod feeding the drawing line" loading="lazy">
-        <img src="assets/photos/photo-2.jpg" alt="Cable production hall with aluminium conductor reels" loading="lazy">
-        <img src="assets/photos/photo-11.jpg" alt="Blue building wire winding onto a drum" loading="lazy">
-        <img src="assets/photos/photo-3.jpg" alt="Wrapped power cable drums ready for shipment" loading="lazy">
-        <img src="assets/photos/photo-10.jpg" alt="Laying-up line with conductor bobbins in the cabling bay" loading="lazy">
-        <img src="assets/photos/photo-4.jpg" alt="Noyan team at the Besav Kablo exhibition stand" loading="lazy">
-        <img src="assets/photos/photo-8.jpg" alt="Besav Kablo branded wrapping on a finished coil" loading="lazy">
-        <img src="assets/photos/photo-5.jpg" alt="Warehouse racks stocked with building wire coils" loading="lazy">
-        <img src="assets/photos/photo-6.jpg" alt="Cable factory floor seen from above" loading="lazy">
-        <img src="assets/photos/photo-7.jpg" alt="Noyan and Besav representatives at the energy fair" loading="lazy">
-      </div>
-      <div class="album-meta">
-        <button type="button" id="prev" aria-label="Previous photo"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 1 2 8l6 7"/></svg></button>
-        <span class="track"><i id="track"></i></span>
-        <button type="button" id="next" aria-label="Next photo"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></button>
-        <span class="counter" id="counter" aria-live="polite">01 / 12</span>
-      </div>
-    </div>
-  </section>
-
+  
+  
+  
+  
   <!-- Contact -->
   <section class="section contact" id="contact">
     <img class="watermark" src="assets/noyan-outline.svg" alt="" aria-hidden="true">
@@ -276,39 +163,7 @@
 <script>
   (function () {
     document.documentElement.classList.add('js');
-    var imgs = Array.prototype.slice.call(document.querySelectorAll('#album img'));
-    var counter = document.getElementById('counter');
-    var track = document.getElementById('track');
-    var total = imgs.length, i = 0, timer = null;
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    function show(n) {
-      imgs[i].classList.remove('is-on');
-      i = (n + total) % total;
-      imgs[i].loading = 'eager';
-      imgs[(i + 1) % total].loading = 'eager'; // warm only the next one
-      imgs[i].classList.add('is-on');
-      counter.textContent = pad(i + 1) + ' / ' + pad(total);
-    }
-    function runTimer() {
-      track.classList.remove('run');
-      void track.offsetWidth; // replay the progress line from zero
-      track.classList.add('run');
-    }
-    function restart() {
-      clearInterval(timer);
-      timer = setInterval(function () { show(i + 1); runTimer(); }, 5500);
-      runTimer();
-    }
-
-    document.getElementById('prev').addEventListener('click', function () { show(i - 1); restart(); });
-    document.getElementById('next').addEventListener('click', function () { show(i + 1); restart(); });
-
-    counter.textContent = pad(1) + ' / ' + pad(total);
-    imgs[1].loading = 'eager';
-    restart();
-    document.addEventListener('visibilitychange', function () { document.hidden ? clearInterval(timer) : restart(); });
 
     // top bar solidifies once you leave the cover
     var top = document.querySelector('.top');
@@ -439,5 +294,6 @@
     }
   })();
 </script>
+<script src="assets/menu.js"></script>
 </body>
 </html>

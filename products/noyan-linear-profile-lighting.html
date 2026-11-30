@@ -22,9 +22,31 @@
     </a>
     <nav class="top-nav" aria-label="Main">
       <a href="../index.html#about">About</a>
-      <a href="../index.html#portfolio">Portfolio</a>
-      <a href="../index.html#products">Products</a>
-      <a href="../index.html#brands">Brands</a>
+      <div class="menu">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Products</button>
+        <div class="menu-panel" id="menu-panel">
+          <div class="menu-group">
+            <p class="menu-title">Our Brands</p>
+            <ul class="menu-sub">
+            <li><a href="../products/noyan-mcb.html">Noyan MCB</a></li>
+            <li><a href="../products/noyan-switches-sockets.html">Switches &amp; Sockets</a></li>
+            <li><a href="../products/noyan-electrical-tape.html">Electrical Tape</a></li>
+            <li><a href="../products/noyan-junction-boxes.html">Junction Boxes</a></li>
+            <li><a href="../products/noyan-kablo.html">Noyan Kablo</a></li>
+            <li><a href="../products/noyan-linear-profile-lighting.html" aria-current="page">Linear Profile Lighting</a></li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <p class="menu-title">International Brands</p>
+            <ul class="menu-sub">
+            <li><a href="../brands/besav-kablo.html">Besav Kablo</a></li>
+            <li><a href="../brands/delixi.html">Delixi</a></li>
+            <li><a href="../brands/erka-cable.html">Erka Cable</a></li>
+            <li><a href="../brands/swe.html">SWE</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
       <a href="../index.html#contact">Contact</a>
     </nav>
   </div>
@@ -91,5 +113,6 @@
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../assets/menu.js"></script>
 </body>
 </html>

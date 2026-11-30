@@ -171,8 +171,9 @@
   .brand-text p { margin: 0; font-size: 15.5px; }
   .brand-text .site { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); text-decoration: none; }
   .brand-text .site:hover { text-decoration: underline; }
-  .brand-shot { aspect-ratio: 16 / 10; min-height: 100%; background: var(--navy-deep); }
-  .brand-shot img { width: 100%; height: 100%; object-fit: cover; }
+  /* the photo fills the card's height; no percentage height, which feeds back into the grid */
+  .brand-shot { position: relative; min-height: 250px; background: var(--navy-deep); }
+  .brand-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   /* facilities album */
   .album-section { background: var(--navy); color: var(--white); border-top: 0; }
@@ -233,6 +234,7 @@
     .brand { grid-template-columns: minmax(0, 1fr); }
     .brand:nth-child(even) .brand-text { order: 0; }
     .brand-shot { aspect-ratio: 16 / 9; min-height: 0; }
+    .brand-shot img { position: absolute; }
     .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 620px) {

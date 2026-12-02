@@ -22,7 +22,7 @@
       <img src="assets/noyan-icon-navy.svg" alt="Noyan" width="182" height="158">
     </a>
     <nav class="top-nav" aria-label="Main">
-      <a href="index.html#about">About</a>
+      <a href="about.html">About</a>
       <div class="menu">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Products</button>
         <div class="menu-panel" id="menu-panel">
@@ -68,23 +68,11 @@
     </div>
   </section>
 
-  <!-- About -->
-  <section class="section" id="about">
-    <div class="wrap split reveal">
-      <div>
-        <p class="kicker">About Noyan</p>
-        <h2 class="h-section">A leading general trading and distribution company in Iraq</h2>
-        <hr class="h-rule">
-      </div>
-      <div>
-        <p class="lead">Through strong business relationships, a customer-focused approach and a commitment to quality, Noyan has established a solid reputation among its customers and business partners.</p>
-        <p><strong>Who we are.</strong> At Noyan, we believe that successful business is built on trust, experience and long-term relationships. Our company works to connect internationally recognized manufacturers with customers and businesses across Iraq.</p>
-        <p>By understanding market needs and maintaining strong relationships with our partners, we aim to deliver dependable products and professional distribution services.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Values -->
+  
+  
+  
+  
+    <!-- Values -->
   <section class="section" aria-labelledby="values-h">
     <div class="wrap reveal">
       <p class="kicker">What we stand for</p>
@@ -120,11 +108,7 @@
     </div>
   </section>
 
-  
-  
-  
-  
-  </main>
+</main>
 
 <footer id="contact">
   <div class="wrap">
@@ -235,7 +219,7 @@
           ctx.beginPath();
           ctx.moveTo(-w * 0.05, l.y);
           ctx.quadraticCurveTo(w / 2, l.y + l.sag * 2, w * 1.05, l.y);
-          ctx.strokeStyle = 'rgba(31, 68, 124, .17)';
+          ctx.strokeStyle = 'rgba(169, 100, 58, .22)';
           ctx.lineWidth = 1.1;
           ctx.stroke();
 
@@ -251,18 +235,18 @@
             var a = pointOn(l, p0), b = pointOn(l, p1);
             ctx.beginPath();
             ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = 'rgba(31, 68, 124, ' + (0.08 + 0.5 * (s / seg)) + ')';
+            ctx.strokeStyle = 'rgba(169, 100, 58, ' + (0.10 + 0.6 * (s / seg)) + ')';
             ctx.lineWidth = 1.1 + 1.1 * (s / seg);
             ctx.stroke();
           }
           var tip = pointOn(l, Math.min(head, 1));
           ctx.beginPath();
           ctx.arc(tip.x, tip.y, 2.4, 0, Math.PI * 2);
-          ctx.fillStyle = '#1F447C';
+          ctx.fillStyle = '#A9643A';
           ctx.fill();
           ctx.beginPath();
           ctx.arc(tip.x, tip.y, 7, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(31, 68, 124, .10)';
+          ctx.fillStyle = 'rgba(169, 100, 58, .12)';
           ctx.fill();
         }
       }

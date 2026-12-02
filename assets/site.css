@@ -5,6 +5,8 @@
     --navy-deep: #1A2230;
     --blue: #1F447C;
     --blue-soft: #42649A;
+    --copper: #A9643A;   /* drawn copper, the material itself */
+    --amber: #C9922B;    /* live circuit marking */
     --ink: #3C4758;
     --line: #DEE1E6;
     --line-soft: #ECEEF1;
@@ -29,13 +31,16 @@
   /* type roles, taken from the printed profile */
   .kicker {
     margin: 0 0 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .26em;
-    text-transform: uppercase; color: var(--blue-soft);
+    text-transform: uppercase; color: var(--copper);
   }
   .h-section {
     margin: 0; font-size: clamp(23px, 3.2vw, 34px); font-weight: 700; line-height: 1.18;
     letter-spacing: .035em; text-transform: uppercase; color: var(--blue); text-wrap: balance;
   }
-  .h-rule { border: 0; border-top: 1.5px solid var(--navy); margin: 18px 0 0; }
+  .h-rule {
+    border: 0; height: 1.5px; margin: 18px 0 0;
+    background: linear-gradient(90deg, var(--copper) 0 62px, var(--navy) 62px);
+  }
   .lead { font-size: clamp(17px, 2vw, 19px); color: var(--blue); max-width: 62ch; }
   p { margin: 0 0 14px; max-width: 68ch; }
 
@@ -103,12 +108,12 @@
     display: flex; align-items: center; gap: 10px;
     margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy);
   }
-  .value h3::before { content: ""; width: 9px; height: 9px; background: var(--navy); flex: none; }
+  .value h3::before { content: ""; width: 9px; height: 9px; background: var(--copper); flex: none; }
   .value p { margin: 0; font-size: 15.5px; }
 
   /* vision / mission */
   .vm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 28px); margin-top: clamp(26px, 4vw, 40px); }
-  .vm article { background: var(--white); border: 1px solid var(--line); padding: clamp(24px, 3vw, 34px); }
+  .vm article { background: var(--white); border: 1px solid var(--line); border-top: 2px solid var(--copper); padding: clamp(24px, 3vw, 34px); }
   .vm h3 { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
   .vm p { margin: 0; font-size: 16.5px; }
 
@@ -120,7 +125,7 @@
     border-bottom: 1px solid var(--line);
     font-size: 16px; color: var(--blue);
   }
-  .numbered li span { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue-soft); font-variant-numeric: tabular-nums; padding-block: 11px; }
+  .numbered li span { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--copper); font-variant-numeric: tabular-nums; padding-block: 11px; }
   .numbered a {
     display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
     padding: 11px 10px 11px 0; margin-left: -4px; padding-left: 4px;
@@ -128,7 +133,7 @@
   }
   /* the arrow marks these rows as going somewhere */
   .numbered a::after {
-    content: "→"; font-size: 14px; color: var(--blue-soft);
+    content: "→"; font-size: 14px; color: var(--copper);
     opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease;
   }
   .numbered a:hover { background: #F1F3F6; padding-left: 10px; }
@@ -147,8 +152,8 @@
     color: inherit; text-decoration: none;
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
-  a.product:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 16px 30px -24px rgba(31,68,124,.6); }
-  a.product:hover h3 { color: var(--blue); }
+  a.product:hover { border-color: var(--copper); transform: translateY(-2px); box-shadow: 0 16px 30px -24px rgba(31,68,124,.6); }
+  a.product:hover h3 { color: var(--copper); }
   .product-shot {
     aspect-ratio: 4 / 3; min-height: 0; overflow: hidden;
     display: grid; place-items: center; padding: 18px;
@@ -216,7 +221,7 @@
   .foot-mark { display: grid; justify-items: center; gap: 16px; text-align: center; }
   .foot-slogan {
     margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
-    color: rgba(255, 255, 255, .62);
+    color: var(--amber);
   }
   .foot-cols {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px);
@@ -225,7 +230,7 @@
   }
   .foot-cols h2 {
     margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
-    color: rgba(255, 255, 255, .55);
+    color: var(--copper);
   }
   .foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
   .foot-cols a { color: rgba(255, 255, 255, .82); text-decoration: none; transition: color .2s ease; }

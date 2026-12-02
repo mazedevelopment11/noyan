@@ -212,7 +212,7 @@
   .contact-grid a:hover { text-decoration: underline; }
 
   /* ---------- Footer ---------- */
-  footer { background: var(--navy); color: rgba(255, 255, 255, .78); font-size: 14.5px; padding-block: clamp(40px, 6vw, 62px) 0; }
+  footer { scroll-margin-top: 0; background: var(--navy); color: rgba(255, 255, 255, .78); font-size: 14.5px; padding-block: clamp(40px, 6vw, 62px) 0; }
   .foot-mark { display: grid; justify-items: center; gap: 16px; text-align: center; }
   .foot-mark img { width: clamp(190px, 24vw, 250px); height: auto; }
   .foot-slogan {

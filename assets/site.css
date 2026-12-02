@@ -65,23 +65,42 @@
   .top.is-stuck .top-mark { opacity: 1; transform: none; pointer-events: auto; }
   .top-mark img { height: 30px; width: auto; }
   .top-nav { display: flex; gap: clamp(14px, 3vw, 30px); font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  .has-cover .top:not(.is-stuck) .top-nav,
+  .has-cover .top:not(.is-stuck) .top-nav a,
+  .has-cover .top:not(.is-stuck) .menu-btn { color: var(--white); }
   .top-nav a { text-decoration: none; padding-block: 6px; border-bottom: 1px solid transparent; transition: border-color .2s ease; }
   .top-nav a:hover { border-color: currentColor; }
 
   /* ---------- Cover ---------- */
   .cover {
     position: relative; overflow: hidden; isolation: isolate;
-    border-bottom: 1px solid var(--line);
+    background: var(--navy-deep); color: var(--white);
+    border-bottom: 1px solid rgba(255, 255, 255, .18);
     min-height: min(92svh, 860px);
     display: grid; align-content: center;
     padding-block: clamp(110px, 18vh, 170px) clamp(60px, 10vh, 110px);
   }
+  /* the production film, playing behind the lockup */
+  .cover-video {
+    position: absolute; inset: 0; z-index: -3;
+    width: 100%; height: 100%; object-fit: cover;
+    pointer-events: none;
+    filter: brightness(.5) saturate(.85) contrast(1.05);
+  }
+  /* a paper-coloured scrim keeps the navy lockup and copper lines legible */
+  .cover::after {
+    content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(ellipse 54% 48% at 50% 46%, rgba(35, 45, 63, .62) 0%, rgba(35, 45, 63, .40) 58%, rgba(35, 45, 63, .22) 100%),
+      linear-gradient(180deg, rgba(26, 34, 48, .66) 0%, rgba(35, 45, 63, .30) 40%, rgba(26, 34, 48, .82) 100%);
+  }
+
   /* the outlined monogram that bleeds off every page of the profile */
   .watermark {
     position: absolute; z-index: -1; pointer-events: none; user-select: none;
     width: clamp(380px, 52vw, 720px); height: auto; opacity: .85;
   }
-  .cover .watermark { left: -14%; bottom: -36%; }
+  .cover .watermark { left: -14%; bottom: -36%; opacity: .3; }
   /* current running along cable lines, on the open side of the cover */
   .current {
     position: absolute; z-index: -1; pointer-events: none;
@@ -91,12 +110,12 @@
   .current canvas { width: 100%; height: 100%; display: block; }
   .cover-inner { display: grid; justify-items: center; text-align: center; gap: clamp(18px, 3vw, 26px); }
   .cover h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .cover-logo { width: clamp(220px, 30vw, 330px); height: auto; }
-  .cover-line { width: 86px; height: 1.5px; background: var(--navy); }
+  .cover-logo { width: clamp(220px, 30vw, 330px); height: auto; filter: drop-shadow(0 8px 34px rgba(0, 0, 0, .45)); }
+  .cover-line { width: 86px; height: 1.5px; background: var(--white); }
   .cover-meta { display: grid; gap: 2px; }
   .cover-meta a { font-size: 14px; color: var(--ink); text-decoration: none; }
   .cover-meta a:hover { text-decoration: underline; }
-  .cover-meta strong { font-size: clamp(13px, 1.8vw, 15px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+  .cover-meta strong { font-size: clamp(13px, 1.8vw, 15px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--white); }
 
   /* ---------- Sections ---------- */
   .section { padding-block: clamp(56px, 8vw, 104px); position: relative; overflow: hidden; }
@@ -225,7 +244,7 @@
     color: var(--amber);
   }
   .foot-cols {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px);
     margin-top: clamp(24px, 3.5vw, 36px); padding-top: clamp(26px, 3.5vw, 36px);
     border-top: 1px solid rgba(255, 255, 255, .14);
   }
@@ -244,11 +263,14 @@
     border-top: 1px solid rgba(255, 255, 255, .14);
     font-size: 13px; color: rgba(255, 255, 255, .55);
   }
+  /* two columns on a phone, so the footer stays short */
   @media (max-width: 760px) {
-    .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+    .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; font-size: 14px; }
   }
   @media (max-width: 460px) {
-    .foot-cols { grid-template-columns: minmax(0, 1fr); }
+    .foot-cols { gap: 20px 16px; font-size: 13.5px; }
+    .foot-cols ul { gap: 5px; }
+    .foot-cols h2 { margin-bottom: 10px; letter-spacing: .16em; }
   }
 
   /* ---------- Entrance ---------- */

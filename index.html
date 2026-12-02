@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
-<body>
+<body class="has-cover">
 
 <header class="top">
   <div class="wrap">
@@ -56,11 +56,15 @@
 <main id="top">
   <!-- Cover -->
   <section class="cover" aria-label="Noyan General Trading Company">
-    <img class="watermark" src="assets/noyan-outline.svg" alt="" aria-hidden="true">
+    <video class="cover-video" id="cover-video" autoplay muted loop playsinline preload="metadata"
+           poster="assets/video/cover-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="assets/video/cover.mp4" type="video/mp4">
+    </video>
+    <img class="watermark" src="assets/noyan-outline-white.svg" alt="" aria-hidden="true">
     <div class="current" aria-hidden="true"><canvas id="current"></canvas></div>
     <div class="wrap cover-inner">
       <h1>Noyan General Trading Company</h1>
-      <img class="cover-logo" src="assets/noyan-logo-navy.svg" alt="Noyan — General Trading Company" width="363" height="275">
+      <img class="cover-logo" src="assets/noyan-logo-white.svg" alt="Noyan — General Trading Company" width="363" height="275">
       <span class="cover-line"></span>
       <div class="cover-meta anim" style="--d:1.05s">
         <strong>Electrical Accessories</strong>
@@ -145,7 +149,9 @@
           <li><a href="tel:+9647701408881">+964 (770) 140 8881</a></li>
           <li><a href="mailto:info@noyankrd.iq">info@noyankrd.iq</a></li>
         </ul>
-        <h2 style="margin-top:18px">Head Office</h2>
+      </div>
+      <div>
+        <h2>Head Office</h2>
         <address>Iraq, Suli<br>Near Palace Hotel</address>
       </div>
     </div>

@@ -71,6 +71,7 @@
   /* ---------- Cover ---------- */
   .cover {
     position: relative; overflow: hidden; isolation: isolate;
+    border-bottom: 1px solid var(--line);
     min-height: min(92svh, 860px);
     display: grid; align-content: center;
     padding-block: clamp(110px, 18vh, 170px) clamp(60px, 10vh, 110px);

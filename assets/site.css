@@ -75,15 +75,15 @@
     position: absolute; z-index: -1; pointer-events: none; user-select: none;
     width: clamp(380px, 52vw, 720px); height: auto; opacity: .85;
   }
-  .cover .watermark { left: -8%; bottom: -34%; }
+  .cover .watermark { left: -14%; bottom: -36%; }
   /* current running along cable lines, on the open side of the cover */
   .current {
     position: absolute; z-index: -1; pointer-events: none;
-    right: 0; top: 50%; translate: 0 -50%;
-    width: min(46%, 560px); aspect-ratio: 4 / 3;
+    right: 0; bottom: 8%;
+    width: min(32%, 430px); aspect-ratio: 4 / 3; opacity: .9;
   }
   .current canvas { width: 100%; height: 100%; display: block; }
-  .cover-inner { display: grid; justify-items: start; gap: clamp(18px, 3vw, 26px); }
+  .cover-inner { display: grid; justify-items: center; text-align: center; gap: clamp(18px, 3vw, 26px); }
   .cover h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .cover-logo { width: clamp(220px, 30vw, 330px); height: auto; }
   .cover-line { width: 86px; height: 1.5px; background: var(--navy); }
@@ -251,7 +251,7 @@
   @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes line-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .cover-logo { animation: mark-in 1.1s cubic-bezier(.2,.7,.3,1) both; }
-  .cover-line { transform-origin: left center; animation: line-draw .8s cubic-bezier(.2,.7,.3,1) both .75s; }
+  .cover-line { transform-origin: center; animation: line-draw .8s cubic-bezier(.2,.7,.3,1) both .75s; }
   .anim { animation: rise-in .8s cubic-bezier(.2,.7,.3,1) both; animation-delay: var(--d, 0s); }
 
   /* sections settle in as you reach them — only when the script is running */
@@ -272,7 +272,7 @@
   @media (max-width: 620px) {
     .top-nav { gap: 14px; font-size: 10.5px; }
     .cover { min-height: auto; padding-block: 120px 60px; }
-    .current { width: 72%; opacity: .55; top: 28%; }
+    .current { width: 62%; opacity: .5; bottom: 4%; }
     .values-grid, .products, .contact-grid { grid-template-columns: minmax(0, 1fr); }
     .album { aspect-ratio: 4 / 3; }
     .watermark { width: 300px; }

@@ -264,9 +264,15 @@
   .foot-brand span { font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
   .foot-logos { gap: 14px; }
   .foot-logos img {
-    height: 20px; width: auto; max-width: 130px; object-fit: contain; object-position: left center;
+    height: auto; width: auto; max-height: 26px; max-width: 96px;
+    object-fit: contain; object-position: left center;
     opacity: .85; transition: opacity .2s ease;
   }
+  /* each wordmark is capped so they all carry the same weight as Besav */
+  .foot-logos img[src*="besav"]  { max-width: 92px; }
+  .foot-logos img[src*="delixi"] { max-width: 74px; }
+  .foot-logos img[src*="erka"]   { max-width: 96px; }
+  .foot-logos img[src*="swe"]    { max-width: 66px; }
   /* besav ships as black vector artwork, so it is flipped to white in place */
   .foot-logos img[src$=".svg"] { filter: brightness(0) invert(1); }
   .foot-logos a:hover img { opacity: 1; }

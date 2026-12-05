@@ -262,7 +262,7 @@
   .foot-brand { display: flex; align-items: center; gap: 9px; }
   .foot-brand img { width: 15px; height: auto; flex: none; opacity: .9; }
   .foot-brand span { font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-  .foot-logos { gap: 14px; }
+  .foot-cols ul.foot-logos { gap: 20px; }   /* beats the 7px list gap above */
   .foot-logos img {
     height: auto; width: auto; max-height: 26px; max-width: 96px;
     object-fit: contain; object-position: left center;
